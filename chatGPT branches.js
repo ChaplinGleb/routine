@@ -1,15 +1,17 @@
 setTimeout(function() {
 
+	// create html btn
 	const container = document.createElement('div');
-  container.className = 'TreeWrap';
-  container.innerHTML = `
+	container.className = 'TreeWrap';
+	container.innerHTML = `
     <div class="MessTree">
-      <div class="MessTreeHeader">Ветки (0)</div>
-      <div class="MessTreeBody"></div>
+	<div class="MessTreeHeader">Ветки (0)</div>
+	<div class="MessTreeBody"></div>
     </div>
-  `;
-  document.body.appendChild(container);
-  
+	`;
+	document.body.appendChild(container);
+	
+	// create css btn
 	const style = document.createElement('style');
 	style.textContent = `
 	.TreeWrap {
@@ -63,7 +65,7 @@ setTimeout(function() {
 	`;
 	document.head.appendChild(style);
 	
-	
+	// open btn
 	document.querySelector('.MessTree .MessTreeHeader').addEventListener('click', function() {
 		markup()
 	  block = this.nextElementSibling
@@ -78,19 +80,15 @@ setTimeout(function() {
 	function markup() {
 		queue = [], num = 0
 		document.querySelectorAll('article').forEach(el => {
-		  block = el.querySelector('div > div > div > div > div ~ div.flex.justify-end')
-		  if (block != null) {
-	      if (block.querySelector('div') != null) {
-	        if (block.querySelector('div').childNodes.length > 2) {
-	          textBlock = el.querySelector('div > div > div > div > div.flex.max-w-full.flex-col.grow > div > div > div')
-	          textBlock.style.background = '#ad3333d9'
-	          queue.push([el,textBlock.innerText, num++])
-	      	}
-	      }
+		  block = el.querySelector('.z-0.flex.justify-end')
+		  if (block != null && block.querySelector('button[aria-label="Next response"]') != null) {
+			textBlock = el.querySelector('.user-message-bubble-color')
+			textBlock.style.background = '#969696d9'
+			queue.push([el,textBlock.innerText, num++])
 		  }
 		})
 		
-		// add MessTreeStick
+		// add elements to MessTreeStick
 		document.querySelector('.MessTree .MessTreeBody').innerHTML = ''
 		for (let i = 0; i < queue.length; i++) {
 			document.querySelector('.MessTree .MessTreeBody').innerHTML += `<div class="MessTreeStick" dataset="${queue[i][2]}">${queue[i][1]}</div>`
