@@ -1,0 +1,37 @@
+// код для скачивания почт с mail.ru для отправки рекламы
+res = []
+badEmail = ['unecon', 'kuzvesov']
+
+function deleteBad(email, badEmail) {
+    for (const badItem of badEmail) {
+        if (email.includes(badItem)) {
+            return false
+        }
+    }
+    return true
+}
+
+document.querySelector('div.draggable > div > div').style.height = "10000px"
+setTimeout(()=> {
+    document.querySelectorAll('.llc_active').forEach(el => {
+        email = el.querySelector('.llc__container .llc__item span')
+        
+        if (email.innerText.includes("@")) {
+            if (deleteBad(email.innerText, badEmail) == true) {
+                res.push(email.innerText.toLowerCase())
+            }
+        } else {
+            email2 = email.getAttribute('title').split('<')[1].split('>')[0]
+            if (deleteBad(email2, badEmail) == true) {
+                res.push(email2.toLowerCase())
+            }
+        }
+    })
+    result = ''
+    newRes = new Set(res)
+    for (const elem of newRes) {
+        result += elem + ', '
+    }
+    console.log(result)
+    console.log(newRes.length)
+}, 800)
