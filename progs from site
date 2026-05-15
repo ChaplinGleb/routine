@@ -1,0 +1,25 @@
+// скачать все направления программы с сайта с информацией:
+// форма обучения
+// кол-во бюджетных и контрактных мест
+// стоимость
+
+
+res = ''
+document.querySelectorAll('.education__children > article').forEach(el => {
+    naprCode = el.querySelector('header > .education-direction__number').innerText
+    naprTitle = el.querySelector('header .education-direction__title > a').innerText
+
+    el.querySelectorAll('.programm').forEach(item => {
+        progTitleText = item.querySelector('.education-direction__program').innerText
+        progTitleLink = item.querySelector('.education-direction__program').getAttribute('href')
+        progForm = item.querySelector('.education-direction__info > div:nth-child(1) > div:nth-child(2)').innerText.split('\n')[0]
+        progBudget = item.querySelector('.education-direction__info > div:nth-child(2) > div:nth-child(2)').innerText.split('\n')[0]
+        progContract = item.querySelector('.education-direction__info > div:nth-child(3) > div:nth-child(2)').innerText.split('\n')[0]
+        progPrice = item.querySelector('.education-direction__info > div:nth-child(4) > div:nth-child(2)').innerText.split('\n')[0].replace(' ', '').replace('РУБ', '')
+        item.querySelector('.education-direction__info > .education-direction__info-collum').childElementCount > 2 ? double = '\ttrue' : double = ''
+
+        res += `${naprCode}\t${naprTitle}\t${progTitleText}\t${progTitleLink}\t${progForm}\t${progBudget}\t${progContract}\t${progPrice}${double}\n`
+    })
+})
+
+console.log(res)
