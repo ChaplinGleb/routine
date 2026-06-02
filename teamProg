@@ -1,0 +1,28 @@
+let obj = {}
+document.querySelectorAll('main .program__block-content-left > div[role="tablist"] > div').forEach(el => {
+    if (el.querySelector('div h4').innerText.includes('оманда')){
+        for(let i = 0; i < el.childNodes[1].querySelectorAll('p').length; i++) {
+            let item = el.childNodes[1].querySelectorAll('p')[i]
+            let text = item.innerText
+            if (text.includes('образоват')){
+                if (text.includes('уководи')){
+                    obj[`ruk${i}`] = text
+                } else if (text.includes('кадемически')){
+                    obj[`dir${i}`] = text
+                } else {
+                    obj[`other${i}`] = text
+                }
+            }
+        }
+    }
+})
+obj['napr'] = document.querySelector('.program__block-header h3').innerText
+obj['prog'] = document.querySelector('h1.program').innerText
+obj['url'] = window.location.href
+
+let arr = []
+for (let key in localStorage) {
+    if (key == "teamProg") {
+        arr = JSON.parse( localStorage['teamProg'])
+    }
+}
