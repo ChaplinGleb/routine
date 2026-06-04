@@ -1,28 +1,39 @@
-let obj = {}
-document.querySelectorAll('main .program__block-content-left > div[role="tablist"] > div').forEach(el => {
-    if (el.querySelector('div h4').innerText.includes('оманда')){
-        for(let i = 0; i < el.childNodes[1].querySelectorAll('p').length; i++) {
-            let item = el.childNodes[1].querySelectorAll('p')[i]
-            let text = item.innerText
-            if (text.includes('образоват')){
-                if (text.includes('уководи')){
-                    obj[`ruk${i}`] = text
-                } else if (text.includes('кадемически')){
-                    obj[`dir${i}`] = text
-                } else {
-                    obj[`other${i}`] = text
-                }
-            }
+arr = []
+debugger
+document.querySelectorAll('.personalities__card.personal-card').forEach(el => {
+    obj = {}
+    obj['name'] = el.querySelector('.personal-card__title a').innerText
+    obj['url'] = el.querySelector('.personal-card__title a').getAttribute('href')
+    el.querySelectorAll('.personal-card__title ~ div .personal-card__label').forEach(label => {
+        if (label.querySelector('.personal-card__value').innerText != '') {
+            label.querySelector('.personal-card__value').innerText.includes('\n') ? value = label.querySelector('.personal-card__value').innerText.replace('\n', ' ') : value = label.querySelector('.personal-card__value')
+            obj[`${label.querySelector('.personal-card__key').innerText.slice(0, -1)}`] = value
         }
+    })
+    arrKeys = Object.keys(obj)
+    if (arrKeys.indexOf('Должность') == -1) {
+        obj['Должность'] = '-'
+    } 
+    if (arrKeys.indexOf('Факультет') == -1) {
+        obj['Факультет'] = '-'
+    } 
+    if (arrKeys.indexOf('Тел.') == -1) {
+        obj['Тел.'] = '-'
+    } 
+    if (arrKeys.indexOf('E-mail') == -1) {
+        obj['E-mail'] = '-'
+    } 
+    if (arrKeys.indexOf('Адрес') == -1) {
+        obj['Адрес'] = '-'
+    } 
+    if (arrKeys.indexOf('Подразделение') == -1) {
+        obj['Подразделение'] = '-'
     }
+    arr.push(obj)
 })
-obj['napr'] = document.querySelector('.program__block-header h3').innerText
-obj['prog'] = document.querySelector('h1.program').innerText
-obj['url'] = window.location.href
 
-let arr = []
-for (let key in localStorage) {
-    if (key == "teamProg") {
-        arr = JSON.parse( localStorage['teamProg'])
-    }
-}
+res = ''
+arr.forEach(el => {
+    res += `${el['name']}!"№;${el['url']}!"№;${el['Должность']}!"№;${el['Факультет']}!"№;${el['Тел.']}!"№;${el['E-mail']}!"№;${el['Адрес']}!"№;${el['Подразделение']}\n`
+})
+console.log(res)
