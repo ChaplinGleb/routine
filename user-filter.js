@@ -178,10 +178,10 @@ commands = {
 
 }
 
+clearAllCheckbox()
 inputsBlock = document.querySelectorAll('.multiselect')
 document.querySelectorAll(".user-filter > .filter-block button").forEach(el => {
     el.addEventListener("click", function() {
-        clearAllCheckbox()
         checkOption(commands[el.id])
     })
 })
