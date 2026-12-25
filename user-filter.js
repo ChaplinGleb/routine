@@ -1,3 +1,10 @@
+function clearAllCheckbox() {
+    debugger
+    document.querySelectorAll('.multiselect .selection ul li input').forEach(el => {
+        el.getAttribute('checked') == "true" ? el.click() : ''
+    })
+}
+
 function createElem(type, id, className, text) {
     let btn = document.createElement('button');
     btn.type = type;
@@ -19,25 +26,30 @@ function select(name, data) {
 }
 
 function checkOption(data) {
-    inputs.forEach(input => {
-        label = input.nextElementSibling.innerHTML
-        
-        for (filter in data) {
+    for (filter in data) {
+        if (filter == "В строках") {
+            select("col", data)
+        } else if (filter == "В столбцах") {
+            select("row", data)
+        } else if (filter == "На дату") {
+            select("d", data)
+        } else {
             for (option in data[filter]) {
-                if (filter == "В строках") {
-                    select("col", data)
-                } else if (filter == "В столбцах") {
-                    select("row", data)
-                } else if (filter == "На дату") {
-                    select("d", data)
-                } else {
-                    if (label == data[filter][option] && input.getAttribute('name').includes(codes[filter])) {
-                        input.click()
+                for (let i = 0; i < inputsBlock.length; i++) {
+                    inputs = inputsBlock[i].querySelectorAll('.selection ul li input')
+                    codeInput = inputs[0].getAttribute('name')
+                    if (codeInput.includes(codesDB[filter])) {
+                        for (let b = 0; b < inputs.length; b++) {
+                            if (inputs[b].nextElementSibling.innerHTML == data[filter][option]) {
+                                inputs[b].click()
+                            }
+                        }
                     }
                 }
             }
         }
-    })
+        
+    }
 }
 
 // Создание стилей
@@ -112,7 +124,7 @@ userFilter.append(title, filterBlock);
 // Добавление на страницу
 document.body.prepend(userFilter);
 
-codes = {
+codesDB = {
     "Факультет": "fakultet_kod",
     "Курс": "kurs",
     "Уровень образования": "kudapost_kod",
@@ -166,9 +178,10 @@ commands = {
 
 }
 
-inputs = document.querySelectorAll('.multiselect ul li label input')
+inputsBlock = document.querySelectorAll('.multiselect')
 document.querySelectorAll(".user-filter > .filter-block button").forEach(el => {
     el.addEventListener("click", function() {
+        clearAllCheckbox()
         checkOption(commands[el.id])
     })
 })
