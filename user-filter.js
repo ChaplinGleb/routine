@@ -118,6 +118,7 @@ filterBlock.className = 'filter-block';
 createElem("button", "bpla", "button", "БПЛА")
 createElem("button", "facs", "button", "Факультеты")
 createElem("button", "instits", "button", "Институты")
+createElem("button", "conting", "button", "Контингент")
 
 userFilter.append(title, filterBlock);
 
@@ -174,6 +175,9 @@ commands = {
     },
     "instits": {
         "Факультет": ["магистратура", "Международный институт экономики и политики"],
+    },
+    "conting": {
+        "Статус": ["академический отпуск", "должники", "заграничная практика", "заграничная стажировка", "обучается", "отпуск по беременности и родам", "отпуск по уходу за ребенком", "условно переведенный"],
     }
 
 }
